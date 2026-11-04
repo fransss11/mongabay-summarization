@@ -566,7 +566,7 @@ def summarize_article(
             "Kandidat kalimat kosong."
         )
 
-    update_progress(0.80, "Menghasilkan ringkasan dengan model T5...")
+    update_progress(0.80, "Menghasilkan ringkasan dengan model mT5...")
 
     summary = generate_summary(
         selected_candidates,
@@ -608,7 +608,7 @@ def summarize_article(
 
 st.set_page_config(
     page_title=(
-        "Hybrid SBERT + T5 "
+        "Hybrid SBERT + mT5 "
         "Text Summarization"
     ),
 
@@ -626,7 +626,7 @@ st.title(
 st.caption(
     "Extractive candidate selection "
     "berbasis SBERT + generasi ringkasan "
-    "menggunakan T5 Fine-Tuned"
+    "menggunakan mT5 Fine-Tuned"
 )
 
 
@@ -646,7 +646,7 @@ with st.sidebar:
     )
 
     st.write(
-        f"**T5:** "
+        f"**mT5:** "
         f"`{T5_MODEL_PATH}`"
     )
 
@@ -658,7 +658,7 @@ with st.sidebar:
     st.divider()
 
     st.write(
-        "**Parameter generasi T5**"
+        "**Parameter generasi mT5**"
     )
 
     st.write(
@@ -878,21 +878,21 @@ if process_button:
         with st.spinner("Memuat model SBERT..."):
             sbert_model = load_sbert()
 
-        update_process(0.25, "Model SBERT siap. Memuat model T5...")
+        update_process(0.25, "Model SBERT siap. Memuat model mT5...")
 
 
         # ====================================================
         # LOAD T5
         # ====================================================
 
-        with st.spinner("Memuat model T5 Fine-Tuned..."):
+        with st.spinner("Memuat model mT5 Fine-Tuned..."):
             tokenizer, t5_model, device = (
                 load_t5(
                     T5_MODEL_PATH
                 )
             )
 
-        update_process(0.35, "Model T5 siap. Memproses artikel...")
+        update_process(0.35, "Model mT5 siap. Memproses artikel...")
 
 
         # ====================================================
@@ -1080,7 +1080,7 @@ if process_button:
     except FileNotFoundError as exc:
 
         st.error(
-            "Model T5 tidak dapat ditemukan."
+            "Model mT5 tidak dapat ditemukan."
         )
 
         st.exception(exc)
@@ -1111,5 +1111,5 @@ st.caption(
     "Pipeline: Preprocessing → "
     "Segmentasi Kalimat → SBERT → "
     "Cosine Similarity → Seleksi Kandidat 50% → "
-    "T5 Fine-Tuned → Ringkasan"
+    "mT5 Fine-Tuned → Ringkasan"
 )
